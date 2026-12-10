@@ -43,7 +43,7 @@ check_deps() {
 
 # Read an M3U on stdin, emit  "Channel name<TAB>stream URL"
 parse_m3u() {
-  awk '/^#EXTINF/{n=$0;sub(/^#EXTINF[^,]*,/,"",n);next} /^https?:/{print n"\t"$0}'
+  awk '{sub(/\r$/,"")} /^#EXTINF/{n=$0;sub(/^#EXTINF[^,]*,/,"",n);next} /^https?:/{print n"\t"$0}'
 }
 
 # Pick a channel from a playlist URL and hand it to the player
